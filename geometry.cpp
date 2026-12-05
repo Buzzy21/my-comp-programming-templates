@@ -7,9 +7,9 @@ int ori(const vector<pair<int,int>>& pts) {
         val += pts[i].first * pts[(i+1)%3].second - pts[i].second * pts[(i+1)%3].first;
     }
 
-    if(val>0) return 1;
-    if(val==0) return 0;
-    return -1;
+    if(val>0) return 1; // CCW
+    if(val==0) return 0; // Collinear
+    return -1; // CW
 }
 
 bool onSeg(const pair<int,int>& a, const pair<int,int>& b, const pair<int,int>& c) {
